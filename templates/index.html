@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyGen AI – Smart Study Notes Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <h1>StudyGen AI</h1>
+    <p>Your Personal AI Study Assistant</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <label for="topic">What do you want to study?</label>
+      <textarea id="topic" rows="3" maxlength="500"
+        placeholder="e.g. Photosynthesis, Newton's laws of motion, The French Revolution"></textarea>
+
+      <div class="row">
+        <div class="field">
+          <label for="level">Academic level</label>
+          <select id="level">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="outputType">Output type</label>
+          <select id="outputType">
+            <option>Short Notes</option>
+            <option>Detailed Explanation</option>
+            <option>Important Exam Questions</option>
+            <option>MCQs with Answers</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">Generate</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="loader" class="loader" hidden>
+      <div class="spinner"></div>
+      <span>Generating your study material…</span>
+    </section>
+
+    <section id="resultCard" class="card" hidden>
+      <div class="result-head">
+        <h2>Your study material</h2>
+        <div class="actions">
+          <button id="copyBtn" class="btn small">Copy</button>
+          <button id="downloadBtn" class="btn small">Download .txt</button>
+        </div>
+      </div>
+      <div id="output" class="output"></div>
+    </section>
+  </main>
+
+  <footer>StudyGen AI · Powered by Google Gemini. Always verify important facts.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
